@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { cx, img, inr, initialChoices, priceWithOptions } from "@/lib/utils";
-import type { VibeCorner } from "@/lib/types";
+import { cx, img } from "@/lib/utils";
 
 /**
  * A styled corner as a scroll-driven "camera move": the corner opens wide, then each scroll step
@@ -21,11 +20,21 @@ const EASE_MS = 190; // how softly the view follows the scroll
 const TRAVEL = 0.42; // share of each step spent moving; the rest holds on the piece
 
 type Frame = { s: number; x: number; y: number }; // scale and translation (px) of the camera layer
-export type Framing = {
+/** One piece the camera visits. */
+export type JourneyStop = {
+  id: string;
+  /** Centre of the piece, in % of the image. */
+  x: number;
+  y: number;
   /** How close the camera goes (bigger pieces need less). */
   zoom: number;
   /** The piece's outline as an SVG path in image pixels; drawn around it while the camera rests there. */
   outline?: string;
+  name: string;
+  /** Second line of the label: the price, or a short note for pieces that are part of the styling. */
+  note: string;
+  /** Product page, for pieces that are sold. */
+  href?: string;
 };
 
 // Quick, decisive move with a soft start and landing.
@@ -34,19 +43,19 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
 
 export function VibeJourney({
   corner,
+  stops: allStops,
   ratio = 1246 / 1120,
-  framing = {},
   size = [1672, 941],
 }: {
-  corner: VibeCorner;
+  corner: { name: string; slug: string; tagline: string | null; image: string };
+  /** The pieces to visit, in order. */
+  stops: JourneyStop[];
   /** Width / height of the corner image. */
   ratio?: number;
-  /** Per product slug: camera zoom and the outline to highlight. */
-  framing?: Record<string, Framing>;
   /** Pixel size of the corner image (the outlines' coordinate space). */
   size?: [number, number];
 }) {
-  const stops = useMemo(() => (corner.items ?? []).filter((it) => it.product).slice(0, MAX_STOPS), [corner.items]);
+  const stops = useMemo(() => allStops.slice(0, MAX_STOPS), [allStops]);
   const steps = stops.length + 2; // wide opening + each piece + wide ending
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -83,7 +92,7 @@ export function VibeJourney({
       frames = [
         wide,
         ...stops.map((it) => {
-          const zoom = (framing[it.product!.slug]?.zoom ?? 1.6) * (phone ? 1.15 : 1);
+          const zoom = it.zoom * (phone ? 1.15 : 1);
           const px = ox + (Number(it.x) / 100) * cover.w;
           const py = oy + (Number(it.y) / 100) * cover.h;
           // Keep the photo covering the stage: never pan past its edges.
@@ -143,7 +152,6 @@ export function VibeJourney({
       window.removeEventListener("resize", layout);
       window.removeEventListener("scroll", onScroll);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- framing is a static config object
   }, [stops, ratio]);
 
   const ending = active === steps - 1;
@@ -159,7 +167,7 @@ export function VibeJourney({
             {/* Highlight: the active piece's outline draws itself in a fine glowing line; nothing else changes */}
             <svg aria-hidden viewBox={`0 0 ${size[0]} ${size[1]}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
               {stops.map((it) => {
-                const d = framing[it.product!.slug]?.outline;
+                const d = it.outline;
                 if (!d) return null;
                 const on = stop?.id === it.id;
                 return (
@@ -220,31 +228,34 @@ export function VibeJourney({
 
         {/* One small label per piece, tucked in the corner so the piece itself stays in view */}
         {stops.map((it, i) => {
-          const p = it.product!;
-          const price = priceWithOptions(p.price, p.options, initialChoices(p.options, it.default_options));
           const on = stop?.id === it.id;
-          return (
-            <Link
-              key={it.id}
-              href={`/products/${p.slug}`}
-              aria-hidden={!on}
-              tabIndex={on ? 0 : -1}
-              className={cx(
-                "group absolute bottom-5 right-[var(--gutter)] flex max-w-[calc(100%-2*var(--gutter))] items-center gap-4 rounded-full bg-ivory/92 py-2.5 pl-5 pr-2.5 shadow-[0_20px_40px_-20px_rgba(43,40,37,0.45)] backdrop-blur-md transition-[opacity,transform] duration-700 ease-lux md:bottom-8",
-                on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
-              )}
-            >
+          const pill = cx(
+            "group absolute bottom-5 right-[var(--gutter)] flex max-w-[calc(100%-2*var(--gutter))] items-center gap-4 rounded-full bg-ivory/92 py-2.5 pl-5 shadow-[0_20px_40px_-20px_rgba(43,40,37,0.45)] backdrop-blur-md transition-[opacity,transform] duration-700 ease-lux md:bottom-8",
+            it.href ? "pr-2.5" : "pr-6",
+            on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
+          );
+          const body = (
+            <>
               <span className="text-[0.62rem] tracking-[0.2em] text-stone-400">
                 {String(i + 1).padStart(2, "0")}/{String(stops.length).padStart(2, "0")}
               </span>
               <span className="min-w-0">
-                <span className="block truncate font-display text-base leading-tight md:text-lg">{p.name}</span>
-                <span className="block text-xs text-stone-600">{p.is_coming_soon ? "Coming soon" : inr(price)}</span>
+                <span className="block truncate font-display text-base leading-tight md:text-lg">{it.name}</span>
+                <span className="block text-xs text-stone-600">{it.note}</span>
               </span>
+            </>
+          );
+          return it.href ? (
+            <Link key={it.id} href={it.href} aria-hidden={!on} tabIndex={on ? 0 : -1} className={pill}>
+              {body}
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-ivory transition-transform duration-500 group-hover:translate-x-0.5">
                 <ArrowRight size={14} />
               </span>
             </Link>
+          ) : (
+            <div key={it.id} aria-hidden={!on} className={pill}>
+              {body}
+            </div>
           );
         })}
 
