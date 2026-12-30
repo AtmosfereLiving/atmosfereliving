@@ -129,7 +129,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
               autoFocus
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search chairs, tables, lighting…"
+              placeholder="Search vases, lighting, sofas…"
               className="w-full border-b border-stone-200 bg-transparent py-3 font-display text-2xl outline-none placeholder:text-stone-400 focus:border-ink"
             />
           </form>

@@ -7,14 +7,16 @@ const TYPES: [string, string][] = [
   ["/shop?q=armchair", "Armchairs"],
   ["/shop?q=table", "Side tables"],
   ["/shop?category=lighting", "Lighting"],
-  ["/#customise", "Customise"],
+  ["/shop?category=decor", "Decor"],
+  ["/shop?category=textiles", "Textiles"],
+  ["/shop?category=wall-art", "Wall art"],
   ["/vibes", "Shop by vibe"],
 ];
 
 export function FurnitureBar() {
   return (
     <nav aria-label="Browse furniture" className="border-y border-stone-200 bg-ivory">
-      <ul className="container-lux flex items-center gap-x-8 overflow-x-auto py-4 [scrollbar-width:none] md:justify-center md:gap-x-12 [&::-webkit-scrollbar]:hidden">
+      <ul className="container-lux flex items-center gap-x-8 overflow-x-auto py-4 [scrollbar-width:none] md:justify-between md:gap-x-6 [&::-webkit-scrollbar]:hidden">
         {TYPES.map(([href, label], i) => (
           <li key={href} className="shrink-0">
             <Link
