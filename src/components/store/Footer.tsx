@@ -29,9 +29,7 @@ export function Footer() {
             ["/vibes", "Shop by Vibe"],
             ["/shop?category=furniture", "Furniture"],
             ["/shop?category=lighting", "Lighting"],
-            ["/shop?category=decor", "Decor"],
-            ["/shop?category=textiles", "Textiles"],
-            ["/shop?category=wall-art", "Wall Art"],
+            ["/shop", "All pieces"],
           ]}
         />
         <FooterCol
