@@ -70,12 +70,12 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
             <BrandLockup />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
+          <nav className="hidden xl:flex items-center gap-6 2xl:gap-9">
             {NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
-                className="whitespace-nowrap text-[0.66rem] font-medium tracking-[0.16em] uppercase opacity-80 hover:opacity-100 transition-opacity xl:text-[0.7rem] xl:tracking-[0.2em]"
+                className="whitespace-nowrap text-[0.68rem] font-medium tracking-[0.18em] uppercase opacity-80 hover:opacity-100 transition-opacity 2xl:text-[0.7rem] 2xl:tracking-[0.2em]"
               >
                 {n.label}
               </Link>
@@ -83,7 +83,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
           </nav>
 
           <div className="flex shrink-0 items-center sm:gap-1">
-            <BrandSwitch className="mr-2 hidden md:inline-flex lg:hidden xl:inline-flex" />
+            <BrandSwitch className="mr-2 hidden md:inline-flex xl:hidden min-[1340px]:inline-flex" />
             <IconBtn label="Search" onClick={() => setSearch((s) => !s)}>
               {search ? <X size={18} strokeWidth={1.4} /> : <Search size={18} strokeWidth={1.4} />}
             </IconBtn>
@@ -107,7 +107,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
             <button
               aria-label="Menu"
               onClick={() => setMenu((m) => !m)}
-              className="lg:hidden grid h-10 w-9 place-items-center cursor-pointer sm:ml-1"
+              className="xl:hidden grid h-10 w-9 place-items-center cursor-pointer sm:ml-1"
             >
               <span className="relative block h-3 w-6">
                 <span className={cx("absolute left-0 h-px w-6 bg-current transition-transform duration-500", menu ? "top-1.5 rotate-45" : "top-0")} />
@@ -136,7 +136,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
         )}
 
         {menu && (
-          <nav className="lg:hidden container-lux flex h-[calc(100dvh-var(--header-height))] flex-col justify-between pb-10 pt-6">
+          <nav className="xl:hidden container-lux flex h-[calc(100dvh-var(--header-height))] flex-col justify-between pb-10 pt-6">
             <ul className="space-y-3">
               {NAV.map((n, i) => (
                 <li key={n.href} className="rise" style={{ animationDelay: `${i * 50}ms` }}>
