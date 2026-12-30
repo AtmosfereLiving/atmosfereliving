@@ -107,6 +107,16 @@ body {
     cursor: pointer;
     white-space: nowrap;
   }
+  /* Smallest phones (under 380px): long button labels wrap instead of pushing the page sideways. */
+  @media (max-width: 379px) {
+    .btn {
+      padding: 0.7rem 1.1rem;
+      letter-spacing: 0.14em;
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+    }
+  }
   .btn:disabled {
     opacity: 0.45;
     cursor: not-allowed;

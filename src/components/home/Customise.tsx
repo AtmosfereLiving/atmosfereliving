@@ -21,7 +21,7 @@ const STEPS: [string, string][] = [
 export function Customise() {
   return (
     <section id="customise" className="scroll-mt-[var(--header-height)] border-y border-stone-200 bg-stone-100/60">
-      <div className="container-lux grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
+      <div className="container-lux grid grid-cols-1 gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <p className="eyebrow">Customisation</p>
           <h2 className="display mt-4 text-[clamp(2rem,4vw,3.5rem)]">Made your way.</h2>

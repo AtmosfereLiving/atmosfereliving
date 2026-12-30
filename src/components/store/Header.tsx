@@ -65,7 +65,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
           overlay && "-mb-[var(--header-height)]",
         )}
       >
-        <div className="container-lux flex h-[var(--header-height)] items-center justify-between gap-3 sm:gap-6">
+        <div className="container-lux flex h-[var(--header-height)] items-center justify-between gap-3 max-[359px]:gap-1 sm:gap-6">
           <Link href="/" aria-label="Atmosfere Living home" className="min-w-0 shrink-0">
             <BrandLockup />
           </Link>
@@ -107,7 +107,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
             <button
               aria-label="Menu"
               onClick={() => setMenu((m) => !m)}
-              className="xl:hidden grid h-10 w-9 place-items-center cursor-pointer sm:ml-1"
+              className="xl:hidden grid h-10 w-9 place-items-center cursor-pointer max-[359px]:w-8 sm:ml-1"
             >
               <span className="relative block h-3 w-6">
                 <span className={cx("absolute left-0 h-px w-6 bg-current transition-transform duration-500", menu ? "top-1.5 rotate-45" : "top-0")} />
@@ -175,7 +175,7 @@ function BrandSwitch({ className = "inline-flex" }: { className?: string }) {
 
 function IconBtn({ children, label, onClick }: { children: React.ReactNode; label: string; onClick: () => void }) {
   return (
-    <button aria-label={label} onClick={onClick} className="grid h-10 w-9 place-items-center rounded-full cursor-pointer sm:w-10">
+    <button aria-label={label} onClick={onClick} className="grid h-10 w-9 place-items-center rounded-full cursor-pointer max-[359px]:w-8 sm:w-10">
       {children}
     </button>
   );

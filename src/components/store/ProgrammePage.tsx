@@ -61,7 +61,7 @@ export function StepsLine({ steps }: { steps: [string, string][] }) {
 export function EnquiryPanel({ title, intro, children, points }: { title: string; intro: string; children: React.ReactNode; points?: string[] }) {
   return (
     <section id="enquire" className="container-lux scroll-mt-[calc(var(--header-height)+16px)] pb-16 md:pb-24">
-      <div className="grid gap-10 rounded-[26px] bg-stone-100 p-6 md:p-12 lg:grid-cols-12 lg:gap-16 lg:p-16">
+      <div className="grid grid-cols-1 gap-10 rounded-[26px] bg-stone-100 p-6 md:p-12 lg:grid-cols-12 lg:gap-16 lg:p-16">
         <div className="lg:col-span-5">
           <p className="eyebrow">Get in touch</p>
           <h2 className="display mt-4 text-[clamp(2rem,3.4vw,3.25rem)]">{title}</h2>
