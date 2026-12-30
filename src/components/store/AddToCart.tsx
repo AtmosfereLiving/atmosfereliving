@@ -2,11 +2,11 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Heart } from "lucide-react";
+import { Hammer, Heart, MapPin, PencilRuler, ShieldCheck, Truck } from "lucide-react";
 import { useCart, type CartItem } from "@/components/cart/CartProvider";
 import { Qty } from "@/components/cart/CartDrawer";
 import { toggleWishlist } from "@/lib/actions/store";
-import { inr, initialChoices, optionsText, priceWithOptions, usableOptions } from "@/lib/utils";
+import { FREE_SHIPPING_THRESHOLD, inr, initialChoices, optionsText, priceWithOptions, usableOptions } from "@/lib/utils";
 import { OptionPicker } from "./OptionPicker";
 import type { ProductOption } from "@/lib/types";
 import { CUSTOM_LEAD_TIME } from "@/lib/site";
@@ -79,26 +79,46 @@ export function AddToCart({
       )}
 
       {/* Customised orders are taken as a WhatsApp chat */}
-      <div className="rounded-[14px] border border-stone-200 p-5">
-        <p className="font-display text-lg">Want it in another size, polish or fabric?</p>
-        <p className="mt-1 text-sm text-stone-600">We make it to your brief. Customised pieces take {CUSTOM_LEAD_TIME}.</p>
-        <div className="mt-4 flex flex-wrap gap-2">
+      <div className="space-y-3">
+        <WhatsAppLink
+          text={`Hello Atmosfere Living, I would like to get the ${product.name} customised.\nMy selection: ${optionsText(chosen) || "standard"}\nWhat I would like changed:`}
+          className="btn btn-outline w-full !border-ink"
+        >
+          Get it customised / Enquire on WhatsApp
+        </WhatsAppLink>
+        {!comingSoon && (
           <WhatsAppLink
-            text={`Hello Atmosfere Living, I would like to get the ${product.name} customised.\nMy selection: ${optionsText(chosen) || "standard"}\nWhat I would like changed:`}
-            className="btn btn-outline !min-h-11"
+            text={`Hello Atmosfere Living, I would like to order the ${product.name}.\n${optionsText(chosen) ? `Selection: ${optionsText(chosen)}\n` : ""}Quantity: ${qty}`}
+            className="block text-center text-xs text-stone-600 underline underline-offset-4 hover:text-ink"
+            icon={false}
           >
-            Get it customised
+            Or place this order on WhatsApp
           </WhatsAppLink>
-          {!comingSoon && (
-            <WhatsAppLink
-              text={`Hello Atmosfere Living, I would like to order the ${product.name}.\n${optionsText(chosen) ? `Selection: ${optionsText(chosen)}\n` : ""}Quantity: ${qty}`}
-              className="btn btn-outline !min-h-11"
-              icon={false}
-            >
-              Order on WhatsApp
-            </WhatsAppLink>
-          )}
-        </div>
+        )}
+      </div>
+
+      <div>
+        <p className="flex items-center gap-3 border-y border-stone-200 py-4 text-sm">
+          <Hammer size={18} strokeWidth={1.3} className="shrink-0 text-accent" />
+          <span>
+            Made to order <span className="mx-1.5 text-stone-400">|</span> Customised pieces take {CUSTOM_LEAD_TIME}
+          </span>
+        </p>
+        <ul className="grid grid-cols-2 border-b border-stone-200 sm:grid-cols-4">
+          {(
+            [
+              [Truck, `Free shipping over ${inr(FREE_SHIPPING_THRESHOLD)}`],
+              [PencilRuler, "Customisation"],
+              [MapPin, "Delivered across India"],
+              [ShieldCheck, "Replaced if damaged"],
+            ] as const
+          ).map(([Icon, label]) => (
+            <li key={label} className="px-2 py-5 text-center">
+              <Icon size={22} strokeWidth={1.2} className="mx-auto text-ink" />
+              <p className="mt-2.5 text-xs leading-snug text-stone-600">{label}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

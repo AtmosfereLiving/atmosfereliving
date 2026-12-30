@@ -49,12 +49,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const priceVaries = usableOptions(product.options).some((o) => o.values.some((v) => Number(v.price) > 0));
 
   const details = [
-    ["Materials", product.materials],
-    ["Dimensions", product.dimensions],
-    ["Care & cleaning", product.care ?? DEFAULT_CARE],
+    ["Product specifications", [product.materials && `Materials: ${product.materials}`, product.dimensions && `Dimensions: ${product.dimensions}`].filter(Boolean).join("\n")],
+    ["Cleaning & care instructions", product.care ?? DEFAULT_CARE],
     ["Customisation", `This piece can be made in another size, polish or fabric. Customised pieces take ${CUSTOM_LEAD_TIME}; chat with us on WhatsApp to start.`],
-    ["Delivery", `${product.delivery_time || DEFAULT_DELIVERY} Delivery charges and timelines are explained in our shipping policy.`],
-    ["Returns", "Made-to-order and customised pieces are not returnable. Damaged or defective items are repaired or replaced — see our returns policy."],
+    [
+      "Shipping and returns",
+      `${product.delivery_time || DEFAULT_DELIVERY} Delivery charges and timelines are explained in our shipping policy.\nMade-to-order and customised pieces are not returnable. Damaged or defective items are repaired or replaced — see our returns policy.`,
+    ],
   ].filter(([, v]) => v) as [string, string][];
 
   return (
@@ -120,7 +121,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
           <dl className="mt-12 divide-y divide-stone-200 border-y border-stone-200">
             {details.map(([k, v]) => (
-              <details key={k} className="group py-5" open={k === "Materials"}>
+              <details key={k} className="group py-5" open={k === "Product specifications"}>
                 <summary className="flex cursor-pointer list-none items-center justify-between text-[0.7rem] font-medium tracking-[0.2em] uppercase">
                   {k}
                   <span className="text-lg font-light transition-transform duration-300 group-open:rotate-45">+</span>
