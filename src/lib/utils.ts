@@ -30,6 +30,10 @@ export const img = (url: string | null | undefined, w = 1200) => {
   return url;
 };
 
+/** Cleaning steps shown on products that don't list their own. */
+export const DEFAULT_CARE =
+  "Dust weekly with a soft, dry cloth.\nFor marks, wipe with a slightly damp cloth and dry straight away.\nKeep away from direct sunlight, heat and standing water.\nDo not use harsh cleaners or abrasive pads.";
+
 /** Shown on products without their own delivery time. */
 export const DEFAULT_DELIVERY = "Delivered in 5–7 working days.";
 

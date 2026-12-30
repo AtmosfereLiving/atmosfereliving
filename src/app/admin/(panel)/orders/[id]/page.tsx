@@ -6,6 +6,8 @@ import { PageHeader, Panel } from "@/components/admin/ui";
 import { OrderControls } from "@/components/admin/OrderControls";
 import { StatusBadge } from "@/components/StatusBadge";
 import type { Order } from "@/lib/types";
+import { InvoiceActions } from "@/components/store/InvoiceActions";
+import { invoiceFromOrder } from "@/lib/invoice";
 import { fmtDate, img, inr, optionsText } from "@/lib/utils";
 
 export const metadata = { title: "Order" };
@@ -35,6 +37,9 @@ export default async function AdminOrder({ params }: { params: Promise<{ id: str
           </div>
         }
       />
+      <div className="mb-8">
+        <InvoiceActions invoice={invoiceFromOrder(o)} manufacturer />
+      </div>
       <div className="grid gap-8 xl:grid-cols-3">
         <div className="space-y-8 xl:col-span-2">
           <Panel title="Items">

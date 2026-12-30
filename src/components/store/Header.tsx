@@ -7,15 +7,15 @@ import { Search, ShoppingBag, User, X } from "lucide-react";
 import { BrandLockup } from "@/components/Logo";
 import { useCart } from "@/components/cart/CartProvider";
 import { cx } from "@/lib/utils";
+import { SPACES_URL } from "@/lib/site";
 
 const NAV = [
-  { href: "/shop", label: "Shop all" },
+  { href: "/shop", label: "All furniture" },
   { href: "/vibes", label: "Shop by Vibe" },
-  { href: "/shop?category=furniture", label: "Furniture" },
-  { href: "/shop?category=lighting", label: "Lighting" },
-  { href: "/shop?category=decor", label: "Decor" },
-  { href: "/shop?category=textiles", label: "Textiles" },
-  { href: "/shop?category=wall-art", label: "Wall Art" },
+  { href: "/#customise", label: "Customise" },
+  { href: "/architects", label: "Architects" },
+  { href: "/collaborate", label: "Collaborate" },
+  { href: "/membership", label: "Membership" },
 ];
 
 export function Header({ user }: { user: { name: string | null; isAdmin: boolean } | null }) {
@@ -25,7 +25,9 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
   const [q, setQ] = useState("");
-  const [clear, setClear] = useState<"light" | "dark" | null>(pathname === "/" ? "light" : null);
+  // Pages whose first section runs under the header.
+  const overlay = pathname === "/" || pathname === "/walkthrough";
+  const [clear, setClear] = useState<"light" | "dark" | null>(pathname === "/walkthrough" ? "light" : null);
 
   useEffect(() => {
     setMenu(false);
@@ -35,7 +37,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
   // On the homepage the header floats transparent over the hero film (light text) and over any section
   // marked data-clear-header (dark text unless it says "light"); it is solid everywhere else.
   useEffect(() => {
-    const zones = pathname === "/" ? [...document.querySelectorAll<HTMLElement>(".hero-scroll, [data-clear-header]")] : [];
+    const zones = overlay ? [...document.querySelectorAll<HTMLElement>(".hero-scroll, [data-clear-header]")] : [];
     if (!zones.length) return setClear(null);
     const check = () => {
       const z = zones.find((el) => {
@@ -51,7 +53,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
     };
-  }, [pathname]);
+  }, [pathname, overlay]);
   const transparent = !!clear && !menu && !search;
 
   return (
@@ -60,7 +62,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
         className={cx(
           "sticky top-0 z-40 transition-[background-color,color,box-shadow] duration-500",
           transparent ? cx("bg-transparent", clear === "dark" ? "text-ink" : "text-ivory") : "bg-ivory/95 text-ink backdrop-blur-md shadow-[0_1px_0_var(--color-stone-200)]",
-          pathname === "/" && "-mb-[var(--header-height)]",
+          overlay && "-mb-[var(--header-height)]",
         )}
       >
         <div className="container-lux flex h-[var(--header-height)] items-center justify-between gap-3 sm:gap-6">
@@ -68,12 +70,12 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
             <BrandLockup />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
             {NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
-                className="text-[0.7rem] font-medium tracking-[0.2em] uppercase opacity-80 hover:opacity-100 transition-opacity"
+                className="whitespace-nowrap text-[0.66rem] font-medium tracking-[0.16em] uppercase opacity-80 hover:opacity-100 transition-opacity xl:text-[0.7rem] xl:tracking-[0.2em]"
               >
                 {n.label}
               </Link>
@@ -81,6 +83,7 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
           </nav>
 
           <div className="flex shrink-0 items-center sm:gap-1">
+            <BrandSwitch className="mr-2 hidden md:inline-flex lg:hidden xl:inline-flex" />
             <IconBtn label="Search" onClick={() => setSearch((s) => !s)}>
               {search ? <X size={18} strokeWidth={1.4} /> : <Search size={18} strokeWidth={1.4} />}
             </IconBtn>
@@ -147,14 +150,26 @@ export function Header({ user }: { user: { name: string | null; isAdmin: boolean
               <Link href={user ? "/account" : "/login"} className="btn btn-dark">
                 {user ? "My account" : "Sign in"}
               </Link>
-              <a href="https://www.atmosfere.in" className="block text-sm text-stone-600">
-                ← All of Atmosfere
-              </a>
+              <BrandSwitch />
             </div>
           </nav>
         )}
       </header>
     </>
+  );
+}
+
+/** Switch between the two Atmosfere sites: Living (this one) and Spaces (atmosfere.in). */
+function BrandSwitch({ className = "inline-flex" }: { className?: string }) {
+  return (
+    <div role="group" aria-label="Switch Atmosfere site" className={cx("items-center rounded-full border border-current/20 p-0.5 text-[0.62rem] font-medium tracking-[0.2em] uppercase", className)}>
+      <span aria-current="true" className="rounded-full bg-ink px-3 py-1.5 text-ivory">
+        Living
+      </span>
+      <a href={SPACES_URL} className="rounded-full px-3 py-1.5 opacity-70 transition-opacity hover:opacity-100">
+        Spaces
+      </a>
+    </div>
   );
 }
 

@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/server";
 import { StatusBadge } from "@/components/StatusBadge";
 import { CancelOrderButton } from "@/components/account/CancelOrderButton";
 import type { Order, OrderStatus } from "@/lib/types";
+import { InvoiceActions } from "@/components/store/InvoiceActions";
+import { invoiceFromOrder } from "@/lib/invoice";
 import { cx, fmtDate, img, inr, optionsText } from "@/lib/utils";
 
 const STEPS: OrderStatus[] = ["pending", "confirmed", "processing", "shipped", "delivered"];
@@ -28,7 +30,9 @@ export default async function OrderDetail({ params, searchParams }: { params: Pr
         <div className="rounded-[14px] border border-stone-200 bg-stone-100 p-8">
           <p className="eyebrow">Thank you</p>
           <p className="display mt-3 text-3xl">Your order is placed.</p>
-          <p className="mt-2 text-sm text-stone-600">We&apos;ve received order #{o.order_number} and will confirm it shortly.</p>
+          <p className="mt-2 text-sm text-stone-600">
+            We&apos;ve received order #{o.order_number} and will confirm it shortly. Each piece is made for you; your invoice is ready to download below.
+          </p>
         </div>
       )}
 
@@ -103,6 +107,7 @@ export default async function OrderDetail({ params, searchParams }: { params: Pr
               {a.phone}
             </p>
           </div>
+          <InvoiceActions invoice={invoiceFromOrder(o)} />
           {(o.status === "pending" || o.status === "confirmed") && <CancelOrderButton orderId={o.id} />}
         </div>
       </div>

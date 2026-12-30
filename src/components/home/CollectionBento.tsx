@@ -1,15 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cx, img, inr } from "@/lib/utils";
 import type { Product } from "@/lib/types";
+import { DayNightImage, type Light } from "@/components/daynight/DayNight";
 
 /**
  * The whole collection in one view: the lead piece large on the left, the other four in a 2×2 beside it.
  * On desktop the grid is sized to the screen so all five are visible at once; on phones the lead piece
  * spans the full width with the rest two-up below.
  */
-export function CollectionBento({ pieces, photos = {} }: { pieces: Product[]; photos?: Record<string, { image?: string; position?: string }> }) {
+export function CollectionBento({ pieces, photos = {} }: { pieces: Product[]; photos?: Record<string, { image?: string; position?: string; lights?: Light[] }> }) {
   return (
     <div className="grid grid-cols-2 gap-3 md:gap-4 lg:h-[min(calc(100svh-var(--header-height)-11rem),780px)] lg:min-h-[460px] lg:grid-cols-4 lg:grid-rows-2">
       {pieces.map((p, i) => {
@@ -23,7 +23,8 @@ export function CollectionBento({ pieces, photos = {} }: { pieces: Product[]; ph
               lead ? "col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto" : "aspect-[4/5] lg:aspect-auto",
             )}
           >
-            <Image
+            <DayNightImage
+              lights={photos[p.slug]?.lights}
               src={img(photos[p.slug]?.image ?? p.images[0], lead ? 2000 : 1200)}
               alt={p.name}
               fill

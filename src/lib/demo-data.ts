@@ -59,25 +59,90 @@ export const demoProducts: Product[] = rows.map((r, i) => {
   };
 });
 
-// The launch chaise lounge, so the homepage corner walk can stop on it before the database is connected.
-demoProducts.unshift({
-  id: "p0",
-  name: "Cane Chaise Lounge",
-  slug: "cane-chaise-lounge",
-  short_description: "A sculpted solid-wood chaise lounge with a hand-woven cane seat.",
-  description:
-    "A full-length lounger shaped from solid wood, with flowing side panels that follow the body from headrest to footrest. The seat is hand-woven cane, which stays cool and breathes.",
+// Everything above is sample stock; the launch pieces below are the real collection.
+demoProducts.forEach((p) => (p.is_demo = true));
+
+const WOOD = { name: "Wood", values: [{ label: "Acacia", price: 0 }] };
+const POLISH = {
+  name: "Polish",
+  values: [
+    { label: "Natural", price: 0, swatch: "#c9a57a" },
+    { label: "Walnut", price: 0, swatch: "#5e3b24" },
+    { label: "Black", price: 0, swatch: "#26221f" },
+  ],
+};
+const SHEEN = { name: "Finish", values: [{ label: "Matte", price: 0 }, { label: "Gloss", price: 0 }] };
+const FABRIC = { name: "Fabric", values: [{ label: "Suede", price: 0 }, { label: "Jacquard", price: 0 }] };
+const CANE_CARE =
+  "Dust weekly with a soft, dry cloth or a soft brush along the weave.\nFor marks on the wood, wipe with a slightly damp cloth and dry straight away.\nClean the cane with a barely damp cloth; never soak it.\nKeep away from direct sunlight, heat and standing water.";
+
+const launch = (id: string, v: Pick<Product, "name" | "slug" | "sku" | "short_description" | "description" | "price" | "images" | "materials" | "dimensions" | "options"> & { care?: string }, day: number): Product => ({
+  care: CANE_CARE,
+  ...v,
+  id,
   category_id: "c1",
-  price: 4900,
   compare_at_price: null,
   stock: 10,
-  sku: "AT-FD-CL-01",
-  images: ["/products/chaise-lounge-1.jpg", "/products/chaise-lounge-2.jpg"],
-  materials: "Solid wood; hand-woven cane",
-  dimensions: "L 183 × W 75 × H 76 cm",
-  care: null,
   is_active: true,
   is_featured: true,
-  created_at: new Date(2026, 9, 31).toISOString(),
+  is_demo: false,
+  created_at: new Date(2026, 10, day).toISOString(),
   category: { name: "Furniture", slug: "furniture" },
 });
+
+// The launch pieces, so the site shows the real collection before the database is connected.
+demoProducts.unshift(
+  launch(
+    "l1",
+    {
+      name: "Cane Chaise Lounge",
+      slug: "cane-chaise-lounge",
+      sku: "AT-FD-CL-01",
+      short_description: "A sculpted solid-wood chaise lounge with a hand-woven cane seat.",
+      description:
+        "A full-length lounger shaped from solid wood, with flowing side panels that follow the body from headrest to footrest. The seat is hand-woven cane, which stays cool and breathes. A statement piece for a living room, verandah or bedroom corner. Made to order in your choice of polish and finish.",
+      price: 4900,
+      images: ["/products/chaise-lounge-1.jpg", "/products/chaise-lounge-2.jpg"],
+      materials: "Solid acacia wood; hand-woven cane",
+      dimensions: "L 183 × W 75 × H 76 cm",
+      options: [WOOD, POLISH, SHEEN],
+    },
+    3,
+  ),
+  launch(
+    "l2",
+    {
+      name: "Cane Armchair",
+      slug: "cane-armchair",
+      sku: "AT-FD-AC-02",
+      short_description: "A rounded solid-wood armchair with hand-woven cane panels and an upholstered seat.",
+      description:
+        "A compact lounge armchair with a curved solid-wood frame that wraps around the seat. Hand-woven cane panels sit inside the arms and back, and a deep upholstered cushion makes it an easy chair for reading corners, bedrooms and living rooms. Made to order in your choice of polish and fabric.",
+      price: 4800,
+      images: ["/products/cane-armchair-1.jpg", "/products/cane-armchair-2.jpg"],
+      materials: "Solid acacia wood frame; hand-woven cane; upholstered seat",
+      dimensions: "W 66 × D 60 × H 64 cm",
+      care: `${CANE_CARE}\nVacuum the seat fabric gently and blot spills at once with a dry cloth.`,
+      options: [WOOD, POLISH, SHEEN, FABRIC],
+    },
+    2,
+  ),
+  launch(
+    "l3",
+    {
+      name: "Cane Side Table",
+      slug: "cane-side-table",
+      sku: "AT-FD-ST-03",
+      short_description: "A C-shaped solid-wood side table with a cane panel and a magazine shelf.",
+      description:
+        "A side table with a cantilevered C-shaped frame, so the top slides over the arm or seat of a sofa. A hand-woven cane panel and a low shelf hold books, magazines or a tablet. Made to order in your choice of polish and finish.",
+      price: 4200,
+      images: ["/products/side-table-1.jpg"],
+      materials: "Solid acacia wood; hand-woven cane",
+      dimensions: "W 45 × D 68 × H 56 cm (top 55 × 45 cm)",
+      care: `${CANE_CARE}\nUse coasters under hot or wet items.`,
+      options: [WOOD, POLISH, SHEEN],
+    },
+    1,
+  ),
+);

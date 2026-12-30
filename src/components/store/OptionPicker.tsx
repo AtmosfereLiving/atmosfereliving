@@ -25,7 +25,13 @@ export function OptionPicker({
 
   return (
     <div className={compact ? "space-y-3" : "space-y-7"}>
-      {list.map((o) => (
+      {list.map((o) =>
+        o.values.length === 1 ? (
+          <p key={o.name} className={cx("font-medium uppercase", compact ? "text-[0.6rem] tracking-[0.22em] text-stone-400" : "text-[0.7rem] tracking-[0.2em]")}>
+            {o.name}
+            <span className={cx("ml-2 font-normal normal-case tracking-normal", compact ? "text-ink" : "text-stone-600")}>{o.values[0].label}</span>
+          </p>
+        ) : (
         <fieldset key={o.name}>
           <legend className={cx("font-medium uppercase", compact ? "text-[0.6rem] tracking-[0.22em] text-stone-400" : "text-[0.7rem] tracking-[0.2em]")}>
             {o.name}
@@ -77,7 +83,8 @@ export function OptionPicker({
             })}
           </div>
         </fieldset>
-      ))}
+        ),
+      )}
     </div>
   );
 }

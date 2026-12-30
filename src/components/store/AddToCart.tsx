@@ -6,9 +6,11 @@ import { Heart } from "lucide-react";
 import { useCart, type CartItem } from "@/components/cart/CartProvider";
 import { Qty } from "@/components/cart/CartDrawer";
 import { toggleWishlist } from "@/lib/actions/store";
-import { inr, initialChoices, priceWithOptions, usableOptions } from "@/lib/utils";
+import { inr, initialChoices, optionsText, priceWithOptions, usableOptions } from "@/lib/utils";
 import { OptionPicker } from "./OptionPicker";
 import type { ProductOption } from "@/lib/types";
+import { CUSTOM_LEAD_TIME } from "@/lib/site";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 export function AddToCart({
   product,
@@ -75,6 +77,29 @@ export function AddToCart({
           {!soldOut && product.stock <= 5 && <p className="text-xs text-accent">Only {product.stock} left in stock.</p>}
         </div>
       )}
+
+      {/* Customised orders are taken as a WhatsApp chat */}
+      <div className="rounded-[14px] border border-stone-200 p-5">
+        <p className="font-display text-lg">Want it in another size, polish or fabric?</p>
+        <p className="mt-1 text-sm text-stone-600">We make it to your brief. Customised pieces take {CUSTOM_LEAD_TIME}.</p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <WhatsAppLink
+            text={`Hello Atmosfere Living, I would like to get the ${product.name} customised.\nMy selection: ${optionsText(chosen) || "standard"}\nWhat I would like changed:`}
+            className="btn btn-outline !min-h-11"
+          >
+            Get it customised
+          </WhatsAppLink>
+          {!comingSoon && (
+            <WhatsAppLink
+              text={`Hello Atmosfere Living, I would like to order the ${product.name}.\n${optionsText(chosen) ? `Selection: ${optionsText(chosen)}\n` : ""}Quantity: ${qty}`}
+              className="btn btn-outline !min-h-11"
+              icon={false}
+            >
+              Order on WhatsApp
+            </WhatsAppLink>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

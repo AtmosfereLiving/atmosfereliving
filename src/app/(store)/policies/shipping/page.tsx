@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactLine, PolicyPage } from "@/components/store/PolicyPage";
+import { BUSINESS, CUSTOM_LEAD_TIME } from "@/lib/site";
 import { FLAT_SHIPPING, FREE_SHIPPING_THRESHOLD, inr } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Shipping & delivery" };
@@ -24,6 +25,15 @@ export default function ShippingPolicy() {
           ),
         },
         {
+          heading: "Customised pieces",
+          body: (
+            <p>
+              A piece made in a custom size, polish or fabric takes {CUSTOM_LEAD_TIME} from the day we confirm the details with you. We share updates while
+              it is being made.
+            </p>
+          ),
+        },
+        {
           heading: "Shipping charges",
           body: (
             <p>
@@ -44,6 +54,10 @@ export default function ShippingPolicy() {
               photos so we can put it right.
             </p>
           ),
+        },
+        {
+          heading: "Customer support",
+          body: <p>Our team is available {BUSINESS.hours}. Messages received outside these hours are answered on the next working day.</p>,
         },
         {
           heading: "Questions",

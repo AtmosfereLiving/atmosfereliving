@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactLine, PolicyPage } from "@/components/store/PolicyPage";
-import { BUSINESS } from "@/lib/site";
+import { BUSINESS, CUSTOM_LEAD_TIME } from "@/lib/site";
+import { FLAT_SHIPPING, FREE_SHIPPING_THRESHOLD, inr } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Terms of use" };
 
@@ -34,6 +35,39 @@ export default function Terms() {
               be verified.
             </p>
           ),
+        },
+        {
+          heading: "Shipping",
+          body: (
+            <>
+              <ul>
+                <li>We deliver across India. Ready pieces are usually delivered in 5–7 working days, depending on your city.</li>
+                <li>Customised pieces are made for you and take {CUSTOM_LEAD_TIME} from the day the order and its details are confirmed.</li>
+                <li>
+                  Shipping is complimentary on orders of {inr(FREE_SHIPPING_THRESHOLD)} or more; orders below that carry a flat fee of {inr(FLAT_SHIPPING)}, shown
+                  at checkout.
+                </li>
+                <li>Delivery dates are estimates. Remote locations, weather and transport delays can add time; we will keep you informed.</li>
+                <li>Please check your order on delivery and report any damage within 48 hours with photos.</li>
+              </ul>
+              <p>
+                The full details are in our <Link href="/policies/shipping">shipping policy</Link>.
+              </p>
+            </>
+          ),
+        },
+        {
+          heading: "Customised orders",
+          body: (
+            <p>
+              Customised orders are discussed and confirmed with our team on WhatsApp. Once the size, polish, fabric and price are confirmed, the piece goes
+              into production and takes {CUSTOM_LEAD_TIME}. Customised pieces cannot be cancelled or returned after production begins.
+            </p>
+          ),
+        },
+        {
+          heading: "Customer support",
+          body: <p>Our team is available {BUSINESS.hours}. Messages received outside these hours are answered on the next working day.</p>,
         },
         {
           heading: "Delivery, returns and refunds",

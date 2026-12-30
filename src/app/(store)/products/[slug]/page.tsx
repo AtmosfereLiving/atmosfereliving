@@ -10,7 +10,8 @@ import { Gallery } from "@/components/store/Gallery";
 import { AddToCart } from "@/components/store/AddToCart";
 import { ReviewForm } from "@/components/store/ReviewForm";
 import { Stars } from "@/components/store/Stars";
-import { DEFAULT_DELIVERY, fmtDate, img, inr, usableOptions } from "@/lib/utils";
+import { DEFAULT_CARE, DEFAULT_DELIVERY, fmtDate, img, inr, usableOptions } from "@/lib/utils";
+import { CUSTOM_LEAD_TIME } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -50,7 +51,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const details = [
     ["Materials", product.materials],
     ["Dimensions", product.dimensions],
-    ["Care", product.care],
+    ["Care & cleaning", product.care ?? DEFAULT_CARE],
+    ["Customisation", `This piece can be made in another size, polish or fabric. Customised pieces take ${CUSTOM_LEAD_TIME}; chat with us on WhatsApp to start.`],
     ["Delivery", `${product.delivery_time || DEFAULT_DELIVERY} Delivery charges and timelines are explained in our shipping policy.`],
     ["Returns", "Made-to-order and customised pieces are not returnable. Damaged or defective items are repaired or replaced — see our returns policy."],
   ].filter(([, v]) => v) as [string, string][];
@@ -123,7 +125,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   {k}
                   <span className="text-lg font-light transition-transform duration-300 group-open:rotate-45">+</span>
                 </summary>
-                <dd className="pt-3 text-sm text-stone-600 font-light leading-relaxed">{v}</dd>
+                <dd className="whitespace-pre-line pt-3 text-sm text-stone-600 font-light leading-relaxed">{v}</dd>
               </details>
             ))}
           </dl>

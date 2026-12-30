@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { POLICY_LINKS } from "./PolicyPage";
+import { WhatsAppLink } from "./WhatsAppLink";
+import { BUSINESS } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -33,12 +35,13 @@ export function Footer() {
           ]}
         />
         <FooterCol
-          title="Account"
+          title="Work with us"
           links={[
+            ["/#customise", "Customisation"],
+            ["/architects", "For architects"],
+            ["/collaborate", "Collaborate & bulk orders"],
+            ["/membership", "Atmosfere Member"],
             ["/account", "My account"],
-            ["/account/orders", "Orders"],
-            ["/account/wishlist", "Wishlist"],
-            ["/cart", "Bag"],
           ]}
         />
         <FooterCol title="Help" links={POLICY_LINKS} />
@@ -48,8 +51,18 @@ export function Footer() {
             ["https://www.atmosfere.in/spaces", "Spaces"],
             ["https://www.atmosfere.in/hospitality", "Hospitality"],
             ["https://www.atmosfere.in", "atmosfere.in"],
+            ["/walkthrough", "Walk through a home"],
           ]}
         />
+      </div>
+      <div className="container-lux flex flex-col gap-4 border-t border-stone-200 py-6 text-sm md:flex-row md:items-center md:justify-between">
+        <p className="text-stone-600">
+          <span className="mr-3 text-[0.68rem] tracking-[0.28em] text-stone-400 uppercase">Customer support</span>
+          {BUSINESS.hours}
+        </p>
+        <WhatsAppLink text="Hello Atmosfere Living, I have a question." className="link-underline self-start md:self-auto">
+          Chat on WhatsApp
+        </WhatsAppLink>
       </div>
       <div className="container-lux flex flex-col gap-3 border-t border-stone-200 py-6 text-xs text-stone-600 md:flex-row md:justify-between">
         <p>© {new Date().getFullYear()} Atmosfere. All rights reserved.</p>

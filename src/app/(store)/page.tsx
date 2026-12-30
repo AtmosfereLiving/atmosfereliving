@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getCorners, getProducts } from "@/lib/data";
-import { HeroScroll } from "@/components/home/HeroScroll";
+import { LivingHero } from "@/components/home/LivingHero";
+import { FurnitureBar } from "@/components/home/FurnitureBar";
+import { Customise } from "@/components/home/Customise";
+import { TradeCards } from "@/components/home/TradeCards";
+import type { Light } from "@/components/daynight/DayNight";
 import { FullBleed } from "@/components/home/FullBleed";
 import { CollectionBento } from "@/components/home/CollectionBento";
 import { VibeJourney, type Framing } from "@/components/home/VibeJourney";
@@ -17,11 +21,11 @@ const COLLECTION_SIZE = 5;
  * Remove an entry once the product has its own landscape photo.
  */
 const pexels = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=2560`;
-const SHOWCASE: Record<string, { image?: string; position?: string }> = {
+const SHOWCASE: Record<string, { image?: string; position?: string; lights?: Light[] }> = {
   "cane-armchair": { position: "center 78%" },
   "cane-side-table": { image: pexels(36777527) },
-  "lagoon-pendant": { image: pexels(3554241) },
-  "copper-dome-pendant-trio": { image: pexels(38371785) },
+  "lagoon-pendant": { image: pexels(3554241), lights: [{ x: 50, y: 48, rx: 60, ry: 70 }] },
+  "copper-dome-pendant-trio": { image: pexels(38371785), lights: [{ x: 48, y: 42, rx: 70, ry: 80 }] },
 };
 
 /**
@@ -62,8 +66,8 @@ function journeyCorner(corners: VibeCorner[], products: Product[]): VibeCorner |
 }
 
 /**
- * Homepage as a collection launch: the hero film, a scroll-driven walk through
- * one styled corner, the whole collection in a single bento view, then Atmosfere Spaces.
+ * Homepage as a collection launch: the hero, the furniture bar, a scroll-driven walk through one styled
+ * corner, the whole collection in a single bento view, customisation, ways to work with us, then Atmosfere Spaces.
  */
 export default async function Home() {
   const [products, corners] = await Promise.all([getProducts({ limit: 40 }), getCorners()]);
@@ -76,8 +80,9 @@ export default async function Home() {
 
   return (
     <>
-      {/* Hero: scroll-scrubbed walk through a home */}
-      <HeroScroll />
+      {/* Hero: the collection, with lighting that follows the time of day */}
+      <LivingHero />
+      <FurnitureBar />
 
       {/* Shop by Vibe: scroll-driven camera move through one styled corner */}
       {vibe && <VibeJourney corner={vibe} ratio={JOURNEY.ratio} size={JOURNEY.size} framing={JOURNEY.stops} />}
@@ -96,6 +101,9 @@ export default async function Home() {
         <CollectionBento pieces={collection} photos={SHOWCASE} />
       </section>
 
+      <Customise />
+      <TradeCards />
+
       <div>
         {/* Atmosfere Spaces, full-bleed */}
         <FullBleed first image={img(SPACES, 2400)} alt="An interior designed by Atmosfere Spaces" side="left">
@@ -104,9 +112,14 @@ export default async function Home() {
             <p className="mt-3 text-sm text-stone-600 font-light leading-relaxed md:text-base">
               Our studio designs and builds turnkey interiors for homes and workplaces — the same team behind this collection.
             </p>
-            <a href="https://www.atmosfere.in/spaces" className="btn btn-dark mt-6">
-              Discover Atmosfere Spaces <ArrowRight size={14} />
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href="https://www.atmosfere.in/spaces" className="btn btn-dark">
+                Discover Atmosfere Spaces <ArrowRight size={14} />
+              </a>
+              <Link href="/walkthrough" className="link-underline">
+                Walk through a home <ArrowRight size={14} />
+              </Link>
+            </div>
         </FullBleed>
       </div>
     </>
